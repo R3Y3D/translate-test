@@ -1,27 +1,35 @@
-import enTranslations from './locales/en.json';
-import msTranslations from './locales/ms.json';
+import en from './locales/en.json';
+import ms from './locales/ms.json';
 
-// Group translations into a single dictionary object
-const languages = {
-  en: enTranslations,
-  ms: msTranslations
-};
+const dictionary = { en, ms };
 
-// Function to update DOM elements based on selected language
-function setLanguage(lang) {
-  document.getElementById('policy-title').innerText = languages[lang].title;
-  document.getElementById('policy-intro').innerText = languages[lang].intro;
-  document.getElementById('policy-contact').innerText = languages[lang].contact;
-  
-  // Save preference to localStorage so it persists when page reloads
-  localStorage.setItem('preferredLang', lang);
+function applyLanguage(lang) {
+  // 1. Save it to the browser's notepad
+  localStorage.setItem('siteLanguage', lang);
   document.documentElement.lang = lang;
+
+  // 2. Safely translate elements IF they exist on the current page
+  const updateText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.innerText = text;
+  };
+
+  // Home Page Elements
+  updateText('policy-title', dictionary[lang].homeTitle);
+  updateText('policy-intro', dictionary[lang].homeIntro);
+
+  // About Page Elements
+  updateText('about-title', dictionary[lang].aboutTitle);
+  updateText('about-desc', dictionary[lang].aboutDesc);
 }
 
-// Event Listeners for buttons
-document.getElementById('btn-en').addEventListener('click', () => setLanguage('en'));
-document.getElementById('btn-ms').addEventListener('click', () => setLanguage('ms'));
+// 3. The "On Load" trigger (happens every time ANY page is opened)
+const savedLang = localStorage.getItem('siteLanguage') || 'en'; // Defaults to English
+applyLanguage(savedLang);
 
-// Initialization: Load saved language or default to English
-const savedLang = localStorage.getItem('preferredLang') || 'en';
-setLanguage(savedLang);
+// 4. Attach clicks to all language buttons on the current page
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    applyLanguage(e.target.getAttribute('data-lang'));
+  });
+});

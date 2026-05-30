@@ -1,5 +1,6 @@
 {
-  "title": "Privacy Policy",
-  "intro": "We value your privacy. Your data is strictly encrypted and safe.",
-  "contact": "Contact support if you have any questions."
+  "homeTitle": "Privacy Policy",
+  "homeIntro": "We value your privacy. Your data is strictly encrypted and safe.",
+  "aboutTitle": "About Us",
+  "aboutDesc": "We are a secure tech company dedicated to protecting your data."
 }

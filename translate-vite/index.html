@@ -3,20 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite Bilingual App</title>
+    <title>Home - Bilingual App</title>
+    <style>
+      /* Optional: Some quick styling to make it look nice */
+      body { font-family: sans-serif; padding: 2rem; max-width: 600px; margin: auto; }
+      nav { display: flex; gap: 15px; margin-bottom: 20px; align-items: center; }
+      .lang-btn { cursor: pointer; padding: 5px 10px; background: #eee; border: 1px solid #ccc; }
+      .lang-btn:hover { background: #ddd; }
+    </style>
   </head>
   <body>
-    <div>
-      <button id="btn-en">English</button>
-      <button id="btn-ms">Bahasa Melayu</button>
-    </div>
+    
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ms">Bahasa Melayu</button>
+    </nav>
 
     <hr />
 
     <h1 id="policy-title"></h1>
     <p id="policy-intro"></p>
-    <p id="policy-contact"></p>
 
     <script type="module" src="/src/main.js"></script>
+    
   </body>
 </html>
