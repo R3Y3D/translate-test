@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .lang-controls {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ccc;
+    }
+    button {
+      padding: 8px 16px;
+      margin-right: 10px;
+      cursor: pointer;
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+    button:hover {
+      background-color: #003d82;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Language Toggle Buttons -->
+  <div class="lang-controls">
+    <button onclick="changeLanguage('en')">English</button>
+    <button onclick="changeLanguage('ms')">Bahasa Melayu</button>
+  </div>
+
+  <!-- The Content that changes -->
+  <h1 id="doc-title">Privacy Policy</h1>
+  <p id="doc-intro">We respect your privacy. Your data is securely encrypted and will never be shared with third parties without your explicit consent.</p>
+  <p id="doc-contact">If you have any questions, please contact our support team.</p>
+
+  <script>
+    // 1. Create a "dictionary" containing both languages
+    const translations = {
+      en: {
+        title: "Privacy Policy",
+        intro: "We respect your privacy. Your data is securely encrypted and will never be shared with third parties without your explicit consent.",
+        contact: "If you have any questions, please contact our support team."
+      },
+      ms: {
+        title: "Dasar Privasi",
+        intro: "Kami menghormati privasi anda. Data anda disulitkan dengan selamat dan tidak akan dikongsi dengan pihak ketiga tanpa kebenaran nyata anda.",
+        contact: "Sekiranya anda mempunyai sebarang pertanyaan, sila hubungi pasukan sokongan kami."
+      }
+    };
+
+    // 2. Function to swap the text when a button is clicked
+    function changeLanguage(langCode) {
+      // Find the HTML elements by their IDs and update their text
+      document.getElementById('doc-title').innerText = translations[langCode].title;
+      document.getElementById('doc-intro').innerText = translations[langCode].intro;
+      document.getElementById('doc-contact').innerText = translations[langCode].contact;
+      
+      // Update the HTML lang attribute for accessibility/SEO
+      document.documentElement.lang = langCode;
+    }
+  </script>
+
+</body>
+</html>
